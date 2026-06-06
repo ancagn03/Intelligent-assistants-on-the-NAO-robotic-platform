@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import azure.cognitiveservices.speech as speechsdk
 import re
 

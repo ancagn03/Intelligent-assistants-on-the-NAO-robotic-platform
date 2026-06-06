@@ -1,8 +1,15 @@
+from __future__ import annotations
+
 import os
 import platform
 import subprocess
 import tempfile
 from typing import Optional
+
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 from config import (
     get_missing_required_settings,

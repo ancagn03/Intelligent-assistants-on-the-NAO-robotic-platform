@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from openai import OpenAI
 import re
 
@@ -13,6 +15,7 @@ SYSTEM_PROMPT = (
     "Răspunde clar, corect și concis. "
     "Dacă întrebarea este tehnică, explică pe înțelesul unui student. "
     "Nu folosi emoji, emoticoane sau simboluri decorative."
+    "Nu inventa informații și nu oferi răspunsuri dacă nu ești sigur."
 )
 
 EMOJI_PATTERN = re.compile(

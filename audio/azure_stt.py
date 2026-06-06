@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import Optional
+
 import azure.cognitiveservices.speech as speechsdk
 from config import AZURE_KEY, AZURE_REGION, STT_LANGUAGE
 
@@ -15,7 +19,7 @@ def _build_speech_config() -> speechsdk.SpeechConfig:
     return speech_config
 
 
-def transcribe(source: str = MICROPHONE_SOURCE) -> str | None:
+def transcribe(source: str = MICROPHONE_SOURCE) -> Optional[str]:
     try:
         speech_config = _build_speech_config()
 
