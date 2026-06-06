@@ -1,0 +1,404 @@
+[
+  {
+    "id": 1,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["microcontroler", "mcu", "cip programabil"],
+    "questions": [
+      "Ce este un microcontroler?",
+      "Cum definim un microcontroler?",
+      "La ce folosește un microcontroler?",
+      "Ce face un microcontroler?",
+      "Ce înseamnă MCU?"
+    ],
+    "answer": "Un microcontroler este un mic sistem de calcul aflat pe un singur cip. El conține CPU, memorie și periferice de intrare și ieșire. Se folosește în aplicații embedded, adică în dispozitive care trebuie să controleze senzori, motoare sau alte componente electronice."
+  },
+  {
+    "id": 2,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["microprocesor", "microcontroler", "diferenta"],
+    "questions": [
+      "Care este diferența dintre microprocesor și microcontroler?",
+      "Microprocesorul și microcontrolerul sunt același lucru?",
+      "Prin ce diferă un microcontroler de un microprocesor?",
+      "Ce e diferit între microprocesor și microcontroler?"
+    ],
+    "answer": "Un microprocesor este în principal unitatea de procesare și are nevoie de memorie și periferice externe. Un microcontroler include pe același cip CPU, memorie și periferice de bază. Din acest motiv, microcontrolerul este potrivit pentru sisteme embedded simple și compacte."
+  },
+  {
+    "id": 3,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["ram", "flash", "eeprom", "memorie"],
+    "questions": [
+      "Ce tipuri de memorie există într-un microcontroler?",
+      "Cum este organizată memoria într-un microcontroler?",
+      "Ce memorie are un MCU?",
+      "La ce folosesc RAM și Flash într-un microcontroler?",
+      "Ce este EEPROM într-un microcontroler?"
+    ],
+    "answer": "Într-un microcontroler găsim de obicei memorie Flash, RAM și uneori EEPROM. Memoria Flash păstrează programul, RAM este folosită pentru date temporare, iar EEPROM poate păstra date care trebuie să rămână salvate și după oprirea alimentării."
+  },
+  {
+    "id": 4,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["gpio", "pin", "intrare iesire", "port digital"],
+    "questions": [
+      "Ce este un GPIO?",
+      "Ce înseamnă GPIO?",
+      "La ce folosesc pinii GPIO?",
+      "Cum folosim un pin digital pe microcontroler?",
+      "Ce este un port de intrare ieșire?"
+    ],
+    "answer": "GPIO înseamnă General Purpose Input Output. Un pin GPIO poate fi configurat fie ca intrare, fie ca ieșire. El este folosit pentru a citi starea unui buton sau pentru a controla un LED, un releu sau alte dispozitive simple."
+  },
+  {
+    "id": 5,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["adc", "convertor analog digital", "semnal analogic"],
+    "questions": [
+      "Ce este un ADC?",
+      "Cum funcționează un ADC?",
+      "Ce face un convertor analog digital?",
+      "La ce folosește ADC-ul?",
+      "Cum transformă un microcontroler un semnal analogic în număr?"
+    ],
+    "answer": "ADC înseamnă convertor analog digital. El transformă un semnal analogic, cum ar fi tensiunea de la un senzor, într-o valoare numerică pe care microcontrolerul o poate prelucra. Cu cât ADC-ul are mai mulți biți, cu atât măsurarea este mai fină."
+  },
+  {
+    "id": 6,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["timer", "temporizator", "numarator"],
+    "questions": [
+      "Ce este un timer?",
+      "La ce folosește un temporizator într-un microcontroler?",
+      "Ce face un timer?",
+      "Care este rolul unui timer?"
+    ],
+    "answer": "Un timer este un periferic intern care măsoară timpul sau numără evenimente. El poate fi folosit pentru întârzieri, generarea unor semnale periodice sau măsurarea duratei unui impuls. Timerele sunt foarte utile în control și automatizare."
+  },
+  {
+    "id": 7,
+    "subject": "microcontrolere",
+    "difficulty": "usor",
+    "keywords": ["pwm", "modulare latime impuls", "semnal pwm"],
+    "questions": [
+      "Ce este PWM?",
+      "Ce înseamnă PWM?",
+      "La ce folosește PWM?",
+      "Cum controlez viteza unui motor cu PWM?",
+      "Cum funcționează un semnal PWM?"
+    ],
+    "answer": "PWM înseamnă modulare în lățime de impuls. Prin modificarea duratei în care semnalul rămâne pe nivel logic unu, putem controla puterea medie livrată către un dispozitiv. PWM este folosit des pentru controlul vitezei motoarelor sau al luminozității LED-urilor."
+  },
+  {
+    "id": 8,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["i2c", "sda", "scl", "protocol pe doua fire"],
+    "questions": [
+      "Ce este I2C?",
+      "Cum funcționează I2C?",
+      "La ce folosește I2C?",
+      "De ce I2C are două linii?",
+      "Ce înseamnă SDA și SCL?",
+      "Ce este protocolul ai doi si?"
+    ],
+    "answer": "I2C este un protocol de comunicație serială sincronă care folosește două linii: SDA pentru date și SCL pentru ceas. Este util atunci când mai multe circuite trebuie conectate ușor la același microcontroler. Fiecare dispozitiv are o adresă, iar comunicarea este controlată de dispozitivul master."
+  },
+  {
+    "id": 9,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["spi", "mosi", "miso", "sck", "ss"],
+    "questions": [
+      "Ce este SPI?",
+      "Cum funcționează SPI?",
+      "La ce folosește SPI?",
+      "Care sunt liniile din SPI?",
+      "Ce înseamnă MOSI și MISO?",
+      "Ce este protocolul es pe i?"
+    ],
+    "answer": "SPI este un protocol de comunicație serială sincronă folosit pentru transfer rapid de date. În mod obișnuit folosește liniile MOSI, MISO, SCK și SS. Protocolul este simplu și eficient atunci când un microcontroler comunică cu memorii, afișaje sau alți senzori rapizi."
+  },
+  {
+    "id": 10,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["uart", "serial", "asincron"],
+    "questions": [
+      "Ce este UART?",
+      "Cum funcționează UART?",
+      "Ce înseamnă comunicație serială asincronă?",
+      "La ce folosește UART?",
+      "Ce este protocolul iu art?"
+    ],
+    "answer": "UART este un protocol de comunicație serială asincronă. El nu folosește o linie separată de ceas, iar datele sunt trimise în cadre cu bit de start și bit de stop. UART este folosit frecvent pentru comunicația simplă dintre microcontroler și calculator sau dintre două module electronice."
+  },
+  {
+    "id": 11,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["intrerupere", "interrupt", "eveniment"],
+    "questions": [
+      "Ce este o întrerupere?",
+      "Cum funcționează o întrerupere?",
+      "La ce folosesc întreruperile?",
+      "Ce este un interrupt?",
+      "De ce sunt utile întreruperile?"
+    ],
+    "answer": "O întrerupere este un mecanism prin care procesorul oprește temporar execuția normală pentru a răspunde rapid la un eveniment important. De exemplu, o apăsare de buton sau sosirea unor date poate declanșa o întrerupere. Astfel, sistemul reacționează mai rapid decât în cazul verificării continue."
+  },
+  {
+    "id": 12,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["polling", "intrerupere", "verificare periodica"],
+    "questions": [
+      "Ce este polling-ul?",
+      "Care este diferența dintre polling și întrerupere?",
+      "Ce este mai bun, polling sau interrupt?",
+      "Cum verifică un microcontroler un eveniment prin polling?"
+    ],
+    "answer": "Polling înseamnă că procesorul verifică periodic dacă a apărut un eveniment. Întreruperea înseamnă că evenimentul anunță singur procesorul când apare. Polling-ul este mai simplu, dar poate consuma timp de procesare, în timp ce întreruperile sunt mai eficiente pentru evenimente imprevizibile."
+  },
+  {
+    "id": 13,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["sistem embedded", "embedded", "sistem dedicat"],
+    "questions": [
+      "Ce este un sistem embedded?",
+      "Cum definim un sistem embedded?",
+      "La ce folosește un sistem embedded?",
+      "Ce înseamnă sistem încorporat?"
+    ],
+    "answer": "Un sistem embedded este un sistem de calcul dedicat unei funcții bine definite. El este integrat într-un dispozitiv mai mare, cum ar fi o mașină de spălat, un router sau un senzor inteligent. De obicei, un astfel de sistem este proiectat pentru eficiență, cost redus și funcționare sigură."
+  },
+  {
+    "id": 14,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["senzor", "actuator", "traductor"],
+    "questions": [
+      "Ce este un senzor?",
+      "Ce este un actuator?",
+      "Care este diferența dintre senzor și actuator?",
+      "Ce rol au senzorii într-un sistem embedded?"
+    ],
+    "answer": "Un senzor măsoară o mărime fizică, cum ar fi temperatura, lumina sau presiunea, și o transformă într-un semnal util pentru sistem. Un actuator face invers: primește o comandă și produce o acțiune, de exemplu pune în mișcare un motor sau aprinde un LED."
+  },
+  {
+    "id": 15,
+    "subject": "arhitectura calculatoarelor",
+    "difficulty": "usor",
+    "keywords": ["harvard", "von neumann", "arhitectura"],
+    "questions": [
+      "Ce este arhitectura Harvard?",
+      "Ce este arhitectura Von Neumann?",
+      "Care este diferența dintre Harvard și Von Neumann?",
+      "De ce este arhitectura Harvard mai rapidă în unele cazuri?"
+    ],
+    "answer": "Arhitectura Von Neumann folosește aceeași memorie și aceeași magistrală pentru date și instrucțiuni. Arhitectura Harvard separă memoria și liniile pentru instrucțiuni și pentru date. Din acest motiv, arhitectura Harvard poate permite acces mai rapid și este folosită des în microcontrolere."
+  },
+  {
+    "id": 16,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["tcp", "udp", "transport"],
+    "questions": [
+      "Care este diferența dintre TCP și UDP?",
+      "Ce este TCP?",
+      "Ce este UDP?",
+      "Când folosim TCP și când folosim UDP?",
+      "Care e diferența dintre ti si pi și iu di pi?"
+    ],
+    "answer": "TCP este un protocol orientat pe conexiune, care oferă livrare fiabilă și verificare a erorilor. UDP este un protocol fără conexiune, mai simplu și mai rapid, dar fără garanția livrării. TCP este potrivit când corectitudinea este importantă, iar UDP este util când viteza este mai importantă."
+  },
+  {
+    "id": 17,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["adresa ip", "ip", "identificare retea"],
+    "questions": [
+      "Ce este o adresă IP?",
+      "La ce folosește o adresă IP?",
+      "Cum identificăm un dispozitiv într-o rețea?",
+      "Ce înseamnă IP?"
+    ],
+    "answer": "O adresă IP este un identificator numeric folosit pentru a recunoaște un dispozitiv într-o rețea. Ea permite trimiterea și primirea de date între dispozitive. Fără o adresă IP, dispozitivele din rețea nu s-ar putea localiza și comunica între ele."
+  },
+  {
+    "id": 18,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["dns", "nume domeniu", "rezolvare nume"],
+    "questions": [
+      "Ce este DNS?",
+      "La ce folosește DNS?",
+      "Ce face DNS?",
+      "Cum află calculatorul adresa unui site?"
+    ],
+    "answer": "DNS este sistemul care traduce numele ușor de reținut ale site-urilor în adrese IP. Astfel, în loc să ținem minte numere, putem folosi nume precum exemplu punct ro. DNS funcționează ca o agendă a internetului."
+  },
+  {
+    "id": 19,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["can", "controller area network", "magistrala can"],
+    "questions": [
+      "Ce este CAN?",
+      "La ce folosește protocolul CAN?",
+      "Cum funcționează CAN?",
+      "Unde se folosește magistrala CAN?"
+    ],
+    "answer": "CAN este un protocol de comunicație folosit des în industrie și în domeniul auto. El permite mai multor dispozitive să comunice pe aceeași magistrală într-un mod sigur și eficient. Este potrivit pentru sisteme în care mai multe unități trebuie să facă schimb rapid de date."
+  },
+  {
+    "id": 20,
+    "subject": "arhitectura calculatoarelor",
+    "difficulty": "usor",
+    "keywords": ["cpu", "procesor", "unitate centrala"],
+    "questions": [
+      "Ce este CPU?",
+      "Ce înseamnă CPU?",
+      "Ce face procesorul?",
+      "Care este rolul CPU-ului?"
+    ],
+    "answer": "CPU este unitatea centrală de procesare. El execută instrucțiunile unui program și coordonează funcționarea celorlalte componente. Putem spune simplu că CPU este partea care face calculele și ia deciziile de bază într-un sistem de calcul."
+  },
+  {
+    "id": 21,
+    "subject": "arhitectura calculatoarelor",
+    "difficulty": "usor",
+    "keywords": ["cache", "memorie cache", "memorie rapida"],
+    "questions": [
+      "Ce este memoria cache?",
+      "La ce folosește memoria cache?",
+      "De ce este cache-ul important?",
+      "Care este rolul memoriei cache?"
+    ],
+    "answer": "Memoria cache este o memorie foarte rapidă aflată aproape de procesor. Ea păstrează date și instrucțiuni folosite frecvent, astfel încât procesorul să le poată accesa mai repede. Scopul ei este să reducă timpul de așteptare față de memoria principală."
+  },
+  {
+    "id": 22,
+    "subject": "arhitectura calculatoarelor",
+    "difficulty": "usor",
+    "keywords": ["ram", "rom", "memorie"],
+    "questions": [
+      "Care este diferența dintre RAM și ROM?",
+      "Ce este RAM?",
+      "Ce este ROM?",
+      "Cum diferă RAM de ROM?"
+    ],
+    "answer": "RAM este memoria folosită pentru date temporare în timpul funcționării sistemului. ROM este memoria care păstrează informații fixe sau programe de bază. Pe scurt, RAM se schimbă ușor în timpul rulării, iar ROM păstrează informații mai stabile."
+  },
+  {
+    "id": 23,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["router", "rutare", "retea"],
+    "questions": [
+      "Ce este un router?",
+      "La ce folosește un router?",
+      "Ce face routerul?",
+      "Cum ajută un router într-o rețea?"
+    ],
+    "answer": "Un router este un dispozitiv care trimite pachetele de date către destinația corectă între rețele. El face legătura dintre rețeaua locală și alte rețele, inclusiv internetul. În mod simplu, routerul alege drumul pe care merg datele."
+  },
+  {
+    "id": 24,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["switch", "comutator", "retea locala"],
+    "questions": [
+      "Ce este un switch?",
+      "La ce folosește un switch?",
+      "Care este diferența dintre router și switch?",
+      "Ce face un switch într-o rețea locală?"
+    ],
+    "answer": "Un switch conectează dispozitivele din aceeași rețea locală și trimite datele către portul corect. El ajută calculatoarele, imprimantele sau alte echipamente să comunice eficient în aceeași rețea. Față de router, switch-ul lucrează în principal în interiorul rețelei locale."
+  },
+  {
+    "id": 25,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["masca de retea", "subnet mask", "subretea"],
+    "questions": [
+      "Ce este o mască de rețea?",
+      "Ce înseamnă subnet mask?",
+      "La ce folosește masca de rețea?",
+      "Cum știm ce parte din adresă ține de rețea?"
+    ],
+    "answer": "Masca de rețea arată ce parte dintr-o adresă IP identifică rețeaua și ce parte identifică dispozitivul. Ea este folosită pentru organizarea rețelelor și pentru a decide dacă două dispozitive sunt în aceeași subrețea."
+  },
+  {
+    "id": 26,
+    "subject": "retele",
+    "difficulty": "usor",
+    "keywords": ["client server", "server", "client"],
+    "questions": [
+      "Ce înseamnă model client server?",
+      "Ce este un server?",
+      "Ce este un client într-o rețea?",
+      "Cum funcționează modelul client server?"
+    ],
+    "answer": "În modelul client server, clientul trimite o cerere, iar serverul oferă un răspuns sau un serviciu. De exemplu, browserul web este clientul, iar site-ul accesat rulează pe un server. Acest model este foarte des întâlnit în aplicațiile de rețea și pe internet."
+  },
+  {
+    "id": 27,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["baud rate", "viteza de transmisie", "rata de transfer"],
+    "questions": [
+      "Ce este baud rate?",
+      "Ce înseamnă baud rate?",
+      "La ce se referă viteza de transmisie?",
+      "Cum alegem baud rate la UART?"
+    ],
+    "answer": "Baud rate reprezintă viteza cu care sunt transmise simbolurile într-o comunicație serială. În multe cazuri simple, termenul este folosit și pentru viteza datelor transmise. La UART, ambele dispozitive trebuie să aibă aceeași setare de baud rate pentru a comunica corect."
+  },
+  {
+    "id": 28,
+    "subject": "protocoale comunicatie",
+    "difficulty": "usor",
+    "keywords": ["serial", "paralel", "comunicatie seriala"],
+    "questions": [
+      "Care este diferența dintre comunicația serială și paralelă?",
+      "Ce este comunicația serială?",
+      "Ce este comunicația paralelă?",
+      "De ce este folosită des comunicația serială?"
+    ],
+    "answer": "În comunicația serială, datele sunt trimise pe rând, bit cu bit, pe un număr mic de linii. În comunicația paralelă, mai mulți biți sunt trimiși în același timp pe mai multe linii. Comunicația serială este mai simplă și mai practică pentru multe aplicații moderne."
+  },
+  {
+    "id": 29,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["senzor analogic", "senzor digital", "semnal analogic"],
+    "questions": [
+      "Care este diferența dintre un senzor analogic și unul digital?",
+      "Ce este un senzor analogic?",
+      "Ce este un senzor digital?",
+      "Cum știe microcontrolerul dacă senzorul este analogic sau digital?"
+    ],
+    "answer": "Un senzor analogic oferă la ieșire un semnal continuu, de obicei o tensiune care variază. Un senzor digital oferă valori deja convertite sau niveluri logice clare. Pentru un senzor analogic este nevoie de obicei de ADC, în timp ce un senzor digital poate comunica direct prin pini sau protocoale seriale."
+  },
+  {
+    "id": 30,
+    "subject": "sisteme embedded",
+    "difficulty": "usor",
+    "keywords": ["led", "rezistor", "curent"],
+    "questions": [
+      "De ce are un LED nevoie de rezistor?",
+      "La ce folosește rezistorul pentru un LED?",
+      "Ce se întâmplă dacă leg un LED fără rezistor?",
+      "De ce trebuie limitat curentul prin LED?"
+    ],
+    "answer": "LED-ul are nevoie de rezistor pentru limitarea curentului. Fără rezistor, prin LED poate trece un curent prea mare, iar componenta se poate defecta. Rezistorul protejează LED-ul și ajută la funcționarea corectă a circuitului."
+  }
+]

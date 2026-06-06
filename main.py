@@ -1,0 +1,137 @@
+import os
+import platform
+import subprocess
+import tempfile
+from typing import Optional
+
+from config import (
+    get_missing_required_settings,
+    is_valid_output_mode,
+    OUTPUT_MODE,
+    SIMILARITY_THRESHOLD,
+    TOP_K_RESULTS,
+)
+
+from audio.azure_stt import MICROPHONE_SOURCE, transcribe
+from audio.azure_tts import synthesize_text_to_file
+from json_db import Database, load_database, find_answer
+from nao.output_router import deliver_audio_response
+from nao.robot_intro import stand_up_and_greet
+from nlp.gen_api import generate_response
+
+
+DATABASE_PATH = "database.json"
+STOP_COMMAND = "stop"
+
+
+def play_audio_file(file_path: str) -> None:
+    system_name = platform.system()
+
+    try:
+        if system_name == "Windows":
+            os.startfile(file_path)
+        elif system_name == "Darwin":
+            subprocess.run(["afplay", file_path], check=False)
+        else:
+            subprocess.run(["xdg-open", file_path], check=False)
+    except Exception as e:
+        print(f"Eroare la redarea fișierului audio: {e}")
+
+
+def validate_runtime_configuration() -> bool:
+    missing_settings = get_missing_required_settings()
+    if not missing_settings:
+        if is_valid_output_mode():
+            return True
+
+        print("OUTPUT_MODE trebuie să fie 'local' sau 'nao'.")
+        return False
+
+    for setting_name in missing_settings:
+        print(f"Lipsește {setting_name} din config.py sau din variabilele de mediu.")
+
+    return False
+
+
+def load_local_database(path: str) -> Optional[Database]:
+    try:
+        return load_database(path)
+    except FileNotFoundError:
+        print(f"[ERROR] Fișierul bazei de date nu există: {path}")
+    except Exception as exc:
+        print(f"[ERROR] Nu am putut încărca baza de date: {exc}")
+
+    return None
+
+
+def should_stop(user_text: str) -> bool:
+    return STOP_COMMAND in user_text.lower()
+
+
+def resolve_response(user_text: str, data: Database) -> tuple[str, str]:
+    response, source = find_answer(user_text, data, threshold=SIMILARITY_THRESHOLD, k=TOP_K_RESULTS)
+
+    if response is not None:
+        return response, source
+
+    print("[INFO] Nu am găsit în baza de date. Folosesc OpenAI API...")
+    return generate_response(user_text), "openai"
+
+
+def build_audio_response(response_text: str) -> Optional[str]:
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        output_file = tmp.name
+
+    return synthesize_text_to_file(response_text, output_file)
+
+
+def run_voicebot_loop(data: Database) -> None:
+    print("Voicebot local pornit.")
+    print(f"[INFO] Mod ieșire audio: {OUTPUT_MODE}")
+    print("Spune o întrebare sau spune 'stop' pentru ieșire.")
+
+    while True:
+        print("\n[INFO] Pornesc recunoașterea vocală...")
+        user_text = transcribe(MICROPHONE_SOURCE)
+
+        if not user_text:
+            print("[WARN] Nu s-a recunoscut nimic.")
+            continue
+
+        print(f"[USER] {user_text}")
+
+        if should_stop(user_text):
+            print("[INFO] Oprire aplicație.")
+            break
+
+        response, source = resolve_response(user_text, data)
+
+        print(f"[BOT - {source}] {response}")
+
+        audio_file = build_audio_response(response)
+
+        if audio_file:
+            try:
+                deliver_audio_response(audio_file, play_audio_file)
+            except Exception as exc:
+                print(f"[ERROR] Nu am putut livra audio: {exc}")
+        else:
+            print("[ERROR] Nu am putut genera audio.")
+
+
+def main() -> None:
+    if not validate_runtime_configuration():
+        return
+
+    if OUTPUT_MODE == "nao":
+        stand_up_and_greet()
+
+    data = load_local_database(DATABASE_PATH)
+    if data is None:
+        return
+
+    run_voicebot_loop(data)
+
+
+if __name__ == "__main__":
+    main()

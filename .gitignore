@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Configuration and environment files with sensitive data
+.env
+config.py
