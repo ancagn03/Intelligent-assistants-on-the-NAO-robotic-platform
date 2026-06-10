@@ -31,19 +31,19 @@ REPLACEMENTS: Dict[str, str] = {
     "micro-controller": "microcontroler",
     "micro procesor": "microprocesor",
 
-    # protocoale
+    # protocoale — ordinea contează: mai specific înaintea celui mai general
     "espai": "spi",
     "s p i": "spi",
     "es pe i": "spi",
     "spi protocol": "spi",
 
-    "u art": "uart",
-    "iu art": "uart",
     "you art": "uart",
+    "iu art": "uart",
+    "u art": "uart",
 
-    "i doi c": "i2c",
-    "ai tu si": "i2c",
     "ai doi si": "i2c",
+    "ai tu si": "i2c",
+    "i doi c": "i2c",
 
     "ti si pi": "tcp",
     "iu di pi": "udp",
@@ -129,7 +129,7 @@ def find_answer(
 
         for keyword in item["keywords"]:
             kw_norm = normalize_text(keyword)
-            if kw_norm in user_norm or user_norm in kw_norm:
+            if kw_norm and re.search(rf"\b{re.escape(kw_norm)}\b", user_norm):
                 return item["answer"], "database"
 
     # Selectează top-k cel mai buni scoruri
