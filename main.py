@@ -36,6 +36,7 @@ STOP_PHRASES = (
     "multumesc asta e tot",
     "asta a fost tot multumesc",
     "asta a fost tot",
+    "asta e tot",
     "la revedere",
     "inchide aplicatia",
     "opreste aplicatia",
@@ -45,7 +46,7 @@ STOP_PHRASES = (
 # Mesaj rostit după fiecare răspuns.
 FOLLOW_UP_MESSAGE = "Te mai pot ajuta cu ceva?"
 # Mesaj rostit la închiderea aplicației.
-GOODBYE_MESSAGE = "Cu plăcere! O zi bună!"
+GOODBYE_MESSAGE = "Mi-a făcut plăcere! O zi bună!"
 
 
 def play_audio_file(file_path: str) -> None:
@@ -110,7 +111,7 @@ def build_audio_response(response_text: str) -> Optional[str]:
     return synthesize_text_to_file(response_text, output_file)
 
 
-def speak(text: str) -> None:
+def speak(text: str, wait_for_playback: bool = False) -> None:
     """Sintetizează un text și îl livrează prin canalul audio configurat."""
     audio_file = build_audio_response(text)
 
@@ -119,7 +120,7 @@ def speak(text: str) -> None:
         return
 
     try:
-        deliver_audio_response(audio_file, play_audio_file)
+        deliver_audio_response(audio_file, play_audio_file, wait_for_playback=wait_for_playback)
     except Exception as exc:
         print(f"[ERROR] Nu am putut livra audio: {exc}")
 
@@ -141,17 +142,17 @@ def run_voicebot_loop(data: Database) -> None:
 
         if should_stop(user_text):
             print("[INFO] Oprire aplicație.")
-            speak(GOODBYE_MESSAGE)
+            speak(GOODBYE_MESSAGE, wait_for_playback=True)
             break
 
         response, source = resolve_response(user_text, data)
 
         print(f"[BOT - {source}] {response}")
 
-        speak(response)
+        speak(response, wait_for_playback=True)
 
         print(f"[BOT] {FOLLOW_UP_MESSAGE}")
-        speak(FOLLOW_UP_MESSAGE)
+        speak(FOLLOW_UP_MESSAGE, wait_for_playback=True)
 
 
 def main() -> None:

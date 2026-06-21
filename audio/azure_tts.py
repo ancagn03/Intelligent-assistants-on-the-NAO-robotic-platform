@@ -70,6 +70,7 @@ TTS_PRONUNCIATIONS = {
     "site-uri": "saituri",
     "site-ul": "saitul",
     "site": "sait",
+    "online": "onlain",
 }
 
 
