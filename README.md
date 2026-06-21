@@ -16,26 +16,41 @@ This repository is a prototype Romanian-language voice assistant built for a the
 - Speech synthesis of the final response into WAV audio.
 - Local playback on the PC, plus optional NAO robot delivery support through `OUTPUT_MODE`.
 
-## Core architecture
+## Project structure
 
-- `main.py`
-  - orchestrates startup, configuration validation, database loading, voice loop, response selection, and audio delivery.
-- `config.py`
-  - reads runtime settings from environment variables or uses code defaults.
-  - includes Azure credentials, Azure region, STT/TTS voice settings, output mode, and NAO connection parameters.
-- `json_db.py`
-  - loads the local knowledge base and implements text normalization, replacement rules, keyword search, and fuzzy matching.
-- `audio/azure_stt.py`
-  - wraps Azure Speech-to-Text to transcribe either microphone audio or a WAV file.
-- `audio/azure_tts.py`
-  - wraps Azure Text-to-Speech and generates a WAV file.
-  - includes pronunciation mapping for technical acronyms (I2C, SPI, UART, TCP, UDP, DNS, IP, etc.) to improve Romanian speech output.
-- `nlp/gen_api.py`
-  - sends unanswered questions to Azure OpenAI and returns a clean generated response.
-- `nao/output_router.py`
-  - routes audio playback either locally or to a NAO robot, depending on `OUTPUT_MODE`.
-- `database.json`
-  - contains the local Romanian technical Q&A knowledge base.
+### Core modules
+- **`main.py`** — Orchestrates startup, configuration validation, database loading, voice loop, response selection, and audio delivery.
+- **`config.py`** — Runtime settings: Azure credentials, STT/TTS voice settings, output mode, and NAO parameters.
+- **`json_db.py`** — Local knowledge base: text normalization, replacement rules, keyword search, and fuzzy matching.
+- **`database.json`** — Romanian technical Q&A knowledge base.
+
+### Audio processing
+- **`audio/azure_stt.py`** — Speech recognition using Azure Speech-to-Text.
+- **`audio/azure_tts.py`** — Speech synthesis with Azure Text-to-Speech and technical acronym pronunciation mapping.
+
+### Natural Language Processing
+- **`nlp/gen_api.py`** — Fallback text generation using Azure OpenAI.
+
+### Robot integration
+- **`nao/output_router.py`** — Routes audio playback (local or NAO robot).
+- **`nao/audio_player.py`** — Manages audio playback on NAO.
+- **`nao/file_transfer.py`** — Handles SFTP transfer to NAO robot.
+- **`nao/robot_intro.py`** — NAO startup routine and robot control.
+
+### Evaluation & testing
+- **`evaluation/`** — All evaluation scripts and results
+  - `eval_retrieval.py` — Lexical retrieval mechanism evaluation (local only)
+  - `eval_voice.py` — End-to-end latency and WER measurement
+  - `evaluare.py` — Romanian evaluation script with thesis figures
+  - `evaluate_system.py` — Comprehensive system evaluation
+  - `results/` — Evaluation outputs and generated figures
+  - See [evaluation/README.md](evaluation/README.md) for detailed information
+
+### Documentation
+- **`docs/`** — Configuration templates and testing documentation
+  - `CONFIG_TEMPLATE.py` — Configuration file template with all settings
+  - `VOICE_TESTS.md` — Test set used for evaluation
+  - See [docs/README.md](docs/README.md) for details
 
 ## How the project works
 
@@ -68,24 +83,22 @@ pip install -r requirements.txt
 
 ## Configuration
 
+The application reads settings from `config.py` or environment variables. A configuration template is available in [docs/CONFIG_TEMPLATE.py](docs/CONFIG_TEMPLATE.py).
+
+### Quick setup
+
+1. Copy the template: `cp docs/CONFIG_TEMPLATE.py config.py`
+2. Fill in your Azure credentials in `config.py`
+3. The file is gitignored for security
+
 ### Required values
 
-The application expects the following settings to be available from environment variables or `config.py` defaults:
-
-- `AZURE_KEY`
-- `AZURE_REGION`
-- `STT_LANGUAGE`
-- `TTS_VOICE`
-- `AZURE_OPENAI_API_KEY`
-- `AZURE_OPENAI_ENDPOINT`
-- `AZURE_OPENAI_MODEL`
-- `OUTPUT_MODE`
-- `NAO_IP`
-- `NAO_SSH_PORT`
-- `NAO_QI_PORT`
-- `NAO_USERNAME`
-- `NAO_PASSWORD`
-- `NAO_REMOTE_AUDIO_PATH`
+- **Azure Speech Services**: `AZURE_KEY`, `AZURE_REGION`
+- **Speech Settings**: `STT_LANGUAGE` (default: `ro-RO`), `TTS_VOICE` (default: `ro-RO-EmilNeural`)
+- **Azure OpenAI**: `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_MODEL`
+- **Retrieval**: `SIMILARITY_THRESHOLD` (default: 0.78), `TOP_K_RESULTS` (default: 5)
+- **Output**: `OUTPUT_MODE` (`local` or `nao`)
+- **NAO Robot** (if using NAO mode): `NAO_IP`, `NAO_SSH_PORT`, `NAO_QI_PORT`, `NAO_USERNAME`, `NAO_PASSWORD`, `NAO_REMOTE_AUDIO_PATH`
 
 ### Output mode
 

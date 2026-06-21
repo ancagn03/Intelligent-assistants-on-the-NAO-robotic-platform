@@ -1,0 +1,68 @@
+{
+  "normalization": {
+    "SPI": {
+      "spoken": "es pe i",
+      "without_norm": "es pe i",
+      "with_norm": "spi",
+      "normalized_correctly": true
+    },
+    "I2C": {
+      "spoken": "ai doi si",
+      "without_norm": "ai doi si",
+      "with_norm": "i2c",
+      "normalized_correctly": true
+    },
+    "UART": {
+      "spoken": "iu art",
+      "without_norm": "iu art",
+      "with_norm": "iuart",
+      "normalized_correctly": true
+    },
+    "MCU": {
+      "spoken": "em si iu",
+      "without_norm": "em si iu",
+      "with_norm": "mcu",
+      "normalized_correctly": true
+    },
+    "PWM": {
+      "spoken": "pi dabluiu em",
+      "without_norm": "pi dabluiu em",
+      "with_norm": "pwm",
+      "normalized_correctly": true
+    }
+  },
+  "retrieval": {
+    "covered_correct": 10,
+    "covered_fallback": 0,
+    "outside_correct_fallback": 0,
+    "total_covered": 10,
+    "total_outside": 2,
+    "overall_correct": 10,
+    "latencies": {
+      "retrieval_ms": [
+        0.01183299991680542,
+        0.2809589996104478,
+        0.7668749994991231,
+        0.5797499998152489,
+        0.6489159995908267,
+        0.43249999998806743,
+        0.6713340007991064,
+        1.1294160003672005,
+        1.6407080001954455,
+        3.7303330000213464,
+        4.9855829993248335,
+        7.5160420001338935
+      ]
+    }
+  },
+  "latency": {
+    "stt_ms": 800,
+    "retrieval_ms": 5,
+    "generative_ms": 2000,
+    "tts_ms": 600,
+    "transfer_ms": 150,
+    "playback_ms": 100,
+    "total_db_response": 1655,
+    "total_fallback": 3655
+  }
+}

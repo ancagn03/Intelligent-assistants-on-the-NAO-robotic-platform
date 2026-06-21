@@ -12,8 +12,9 @@ from config import (
 
 SYSTEM_PROMPT = (
     "Ești un asistent educațional universitar. "
-    "Răspunde clar, corect și concis. "
-    "Dacă întrebarea este tehnică, explică pe înțelesul unui student. "
+    "Răspunde scurt și la obiect, în cel mult 2-3 propoziții. "
+    "Mergi direct la esența răspunsului, fără introduceri și fără detalii suplimentare. "
+    "Dacă întrebarea este tehnică, explică pe înțelesul unui student, dar concis. "
     "Nu folosi emoji, emoticoane sau simboluri decorative."
     "Nu inventa informații și nu oferi răspunsuri dacă nu ești sigur."
 )
@@ -69,6 +70,8 @@ def generate_response(user_question: str) -> str:
         response = client.chat.completions.create(
             model=AZURE_OPENAI_MODEL,
             messages=_build_messages(normalized_question),
+            temperature=0.3,
+            max_tokens=150,
         )
     except Exception as exc:
         print(f"[ERROR] OpenAI request failed: {exc}")

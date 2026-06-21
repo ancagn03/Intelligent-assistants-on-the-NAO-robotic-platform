@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Ce este un microcontroler?",
+    "expected": "database",
+    "actual": "database",
+    "score": 1.0,
+    "correct": true
+  },
+  {
+    "question": "La ce folosește un microcontroler?",
+    "expected": "database",
+    "actual": "database",
+    "score": 1.0,
+    "correct": true
+  },
+  {
+    "question": "Ce înseamnă MCU?",
+    "expected": "database",
+    "actual": "database",
+    "score": 1.0,
+    "correct": true
+  },
+  {
+    "question": "Cine a inventat primul calculator electronic?",
+    "expected": "fallback",
+    "actual": "fallback",
+    "score": 0.43902439024390244,
+    "correct": true
+  },
+  {
+    "question": "Care este capitala Japoniei?",
+    "expected": "fallback",
+    "actual": "fallback",
+    "score": 0.5789473684210527,
+    "correct": true
+  }
+]

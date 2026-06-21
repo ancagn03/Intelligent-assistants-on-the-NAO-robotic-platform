@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 import platform
-import socket
 import subprocess
 import tempfile
 from typing import Optional
@@ -35,7 +34,7 @@ STOP_PHRASES = (
     "stop",
     "multumesc asta a fost tot",
     "multumesc asta e tot",
-    "asta e tot multumesc",
+    "asta a fost tot multumesc",
     "asta a fost tot",
     "la revedere",
     "inchide aplicatia",
@@ -130,19 +129,12 @@ def run_voicebot_loop(data: Database) -> None:
     print(f"[INFO] Mod ieșire audio: {OUTPUT_MODE}")
     print("Spune o întrebare sau spune 'stop' pentru ieșire.")
 
-    prompt_before_listen = False
-
     while True:
-        if prompt_before_listen:
-            print(f"[BOT] {FOLLOW_UP_MESSAGE}")
-            speak(FOLLOW_UP_MESSAGE)
-
         print("\n[INFO] Pornesc recunoașterea vocală...")
         user_text = transcribe(MICROPHONE_SOURCE)
 
         if not user_text:
             print("[WARN] Nu s-a recunoscut nimic.")
-            prompt_before_listen = False
             continue
 
         print(f"[USER] {user_text}")
@@ -158,16 +150,8 @@ def run_voicebot_loop(data: Database) -> None:
 
         speak(response)
 
-        prompt_before_listen = True
-
-
-def is_nao_reachable() -> bool:
-    from config import NAO_IP, NAO_SSH_PORT
-    try:
-        with socket.create_connection((NAO_IP, NAO_SSH_PORT), timeout=3):
-            return True
-    except OSError:
-        return False
+        print(f"[BOT] {FOLLOW_UP_MESSAGE}")
+        speak(FOLLOW_UP_MESSAGE)
 
 
 def main() -> None:
@@ -175,11 +159,7 @@ def main() -> None:
         return
 
     if OUTPUT_MODE == "nao":
-        if is_nao_reachable():
-            stand_up_and_greet()
-        else:
-            from config import NAO_IP, NAO_SSH_PORT
-            print(f"[WARN] NAO not reachable at {NAO_IP}:{NAO_SSH_PORT}, falling back to local output.")
+        stand_up_and_greet()
 
     data = load_local_database(DATABASE_PATH)
     if data is None:
