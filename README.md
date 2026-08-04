@@ -141,15 +141,6 @@ Then speak a question into the microphone. To stop the program, say `stop`.
 - This path is only active when `OUTPUT_MODE` is set to `nao`.
 - The NAO support is currently optional and requires a configured robot network connection.
 
-## Limitations and notes
-
-- The project is a prototype and not production-ready.
-- `config.py` currently contains code defaults; for a cleaner public repository, secrets should be removed from tracked files and provided through environment variables.
-- Temporary audio files are created during execution and are not cleaned up automatically.
-- There are no command-line flags implemented for `main.py`; behavior is controlled through configuration.
-- The application depends on Azure services and network access.
-- Microphone access is required for voice input.
-
 ## Summary
 
 This project implements a hybrid Romanian voice assistant prototype that prioritizes local database responses and falls back to Azure OpenAI when needed. It demonstrates voice input, local retrieval, generative fallback, speech output, and optional robot support in a thesis-oriented application.
